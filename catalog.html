@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — ТАБАКМАН</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --paper: #fafafa;
+            --ink: #1a1a1a;
+            --ink-light: #666;
+            --accent: #d63031;
+            --border: #e0e0e0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 18px;
+            letter-spacing: 4px;
+        }
+        .logo a {
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--ink);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: var(--accent);
+        }
+        .catalog-header {
+            padding: 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .catalog-header h2 {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+        .catalog-header i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        .search-bar {
+            padding: 20px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            background: white;
+            outline: none;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            margin: 0 40px;
+        }
+        .category-card {
+            background: var(--paper);
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--ink);
+            display: block;
+        }
+        .category-card:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+        .category-card:hover .category-icon {
+            color: var(--accent);
+        }
+        .category-icon {
+            font-size: 24px;
+            color: #999;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .category-card h3 {
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+        .products-section {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .products-section h2 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            border: 1px solid var(--border);
+            background: white;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+        .product-info {
+            padding: 25px;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .product-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .no-products {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+            font-size: 18px;
+            grid-column: 1 / -1;
+        }
+        .catalog-footer {
+            background: var(--ink);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .catalog-footer a {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            padding: 16px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        @media (max-width: 768px) {
+            header, .catalog-header { padding: 20px; }
+            .categories-grid { margin: 0 20px; }
+            .products-section { padding: 20px; }
+            .search-bar { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/">
+            <h1>ТАБАКМАН</h1>
+            <span style="font-size:10px;letter-spacing:2px;color:var(--ink-light);">Табачный бутик</span>
+        </a>
+    </div>
+    <a href="/" class="back-btn">
+        <i class="fas fa-arrow-left"></i> НА ГЛАВНУЮ
+    </a>
+</header>
+
+<div class="catalog-header">
+    <h2><i class="fas fa-list"></i> Каталог</h2>
+</div>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Поиск категорий..." oninput="filterCategories()">
+</div>
+
+<div class="categories-grid" id="categoriesGrid">Загрузка...</div>
+
+<div class="products-section" id="productsSection" style="display:none;">
+    <h2><i class="fas fa-box"></i> <span id="productsTitle"></span></h2>
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<div class="catalog-footer">
+    <p>Не нашли нужное? Закажите — привезём под заказ.</p>
+    <a href="/order.html"><i class="fas fa-shopping-bag"></i> ОФОРМИТЬ ЗАКАЗ</a>
+</div>
+
+<script>
+const API_BASE = './api/';
+let allCategories = [];
+
+function escapeHtml(text) {
+    if (!text) return '';
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+async function loadCategories() {
+    try {
+        var res = await fetch(API_BASE + 'categories.php');
+        var cats = await res.json();
+        allCategories = [];
+        for (var i = 0; i < cats.length; i++) {
+            if (cats[i].active == 1) {
+                allCategories.push(cats[i]);
+            }
+        }
+        renderCategories(allCategories);
+    } catch(e) {
+        document.getElementById('categoriesGrid').innerHTML = '<div style="padding:40px;">Ошибка загрузки</div>';
+    }
+}
+
+function renderCategories(cats) {
+    var grid = document.getElementById('categoriesGrid');
+    if (!grid) return;
+    if (cats.length === 0) {
+        grid.innerHTML = '<div style="padding:40px;text-align:center;">Нет категорий</div>';
+        return;
+    }
+    var html = '';
+    for (var i = 0; i < cats.length; i++) {
+        var c = cats[i];
+        html += '<div class="category-card" onclick="selectCategory(' + c.id + ', \'' + escapeHtml(c.name).replace(/'/g, "\\'") + '\')">';
+        html += '<i class="fas ' + (c.icon || 'fa-smoking') + ' category-icon"></i>';
+        html += '<h3>' + escapeHtml(c.name) + '</h3>';
+        html += '</div>';
+    }
+    grid.innerHTML = html;
+}
+
+function filterCategories() {
+    var query = document.getElementById('searchInput').value.toLowerCase();
+    var filtered = [];
+    for (var i = 0; i < allCategories.length; i++) {
+        if (allCategories[i].name.toLowerCase().indexOf(query) !== -1) {
+            filtered.push(allCategories[i]);
+        }
+    }
+    renderCategories(filtered);
+}
+
+async function selectCategory(id, name) {
+    document.getElementById('productsTitle').innerHTML = name;
+    document.getElementById('productsSection').style.display = 'block';
+    var grid = document.getElementById('productsGrid');
+    grid.innerHTML = '<div class="no-products">Загрузка товаров...</div>';
+    
+    try {
+        var res = await fetch(API_BASE + 'products.php');
+        var allProducts = await res.json();
+        var products = [];
+        for (var i = 0; i < allProducts.length; i++) {
+            if (allProducts[i].category_id == id && allProducts[i].active == 1) {
+                products.push(allProducts[i]);
+            }
+        }
+        
+        if (products.length === 0) {
+            grid.innerHTML = '<div class="no-products">Товаров в этой категории пока нет</div>';
+            return;
+        }
+        
+        var html = '';
+        for (var i = 0; i < products.length; i++) {
+            var p = products[i];
+            html += '<div class="product-card">';
+            if (p.image && p.image !== '') {
+                html += '<img src="' + escapeHtml(p.image) + '" class="product-image" onerror="this.style.display=\'none\'">';
+            } else {
+                html += '<div class="product-image" style="display:flex;align-items:center;justify-content:center;"><i class="fas fa-image" style="font-size:48px;color:#ccc;"></i></div>';
+            }
+            html += '<div class="product-info">';
+            html += '<div class="product-name">' + escapeHtml(p.name) + '</div>';
+            if (p.description) html += '<div class="product-desc">' + escapeHtml(p.description) + '</div>';
+            if (p.price) html += '<div class="product-price">' + p.price + ' ₽</div>';
+            html += '</div></div>';
+        }
+        grid.innerHTML = html;
+        document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+    } catch(e) {
+        grid.innerHTML = '<div class="no-products">Ошибка загрузки товаров</div>';
+    }
+}
+
+loadCategories();
+</script>
+</body>
+</html>

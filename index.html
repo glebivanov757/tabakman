@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТАБАКМАН | Табачный бутик</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --paper: #fafafa;
+            --ink: #1a1a1a;
+            --ink-light: #666;
+            --ink-lighter: #999;
+            --accent: #d63031;
+            --border: #e0e0e0;
+            --grid: #f0f0f0;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .age-gate {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--ink);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 40px;
+            text-align: center;
+        }
+        .age-gate.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+        .age-gate-logo {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 12px;
+            color: var(--paper);
+            margin-bottom: 20px;
+        }
+        .age-gate-sub {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 60px;
+        }
+        .age-gate-icon {
+            font-size: 80px;
+            color: var(--accent);
+            margin-bottom: 40px;
+        }
+        .age-gate-text {
+            font-size: 18px;
+            color: var(--paper);
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+        .age-gate-text strong {
+            color: var(--accent);
+        }
+        .age-gate-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .age-btn-yes {
+            background: var(--accent);
+            color: var(--paper);
+            border: none;
+            padding: 20px 60px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .age-btn-yes:hover {
+            background: var(--paper);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        .age-btn-no {
+            background: transparent;
+            color: var(--ink-lighter);
+            border: 1px solid var(--ink-lighter);
+            padding: 20px 60px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .age-btn-no:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .age-gate-warning {
+            position: absolute;
+            bottom: 40px;
+            font-size: 11px;
+            color: var(--ink-lighter);
+            letter-spacing: 1px;
+        }
+
+        .preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--paper);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .preloader-text {
+            font-size: 12px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--ink);
+            overflow: hidden;
+        }
+        .preloader-text span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        .preloader-line {
+            width: 60px;
+            height: 1px;
+            background: var(--ink);
+            margin-top: 20px;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        .logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--ink-light);
+            margin-top: 4px;
+        }
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 1px;
+            background: var(--ink);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s;
+        }
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .phone-link {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 40px 80px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            width: 1px; height: 100%;
+            background: var(--grid);
+        }
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 8px 16px;
+            margin-bottom: 40px;
+        }
+        .hero-title {
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+        .hero-title .line span {
+            display: block;
+            transform: translateY(100%);
+        }
+        .hero-title .accent {
+            font-weight: 700;
+            position: relative;
+        }
+        .hero-title .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 4px;
+            background: var(--accent);
+        }
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--ink-light);
+            max-width: 420px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 16px 32px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateX(5px);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--ink);
+            padding: 16px 32px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            border-color: var(--ink);
+            transform: translateX(5px);
+        }
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            border: 1px solid var(--border);
+            animation: rotate 20s linear infinite;
+        }
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            width: 200px; height: 200px;
+            border: 1px solid var(--accent);
+            animation: rotate 15s linear infinite reverse;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero-icon {
+            font-size: 120px;
+            color: var(--ink);
+            position: relative;
+            z-index: 1;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+        }
+        .scroll-text {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            writing-mode: vertical-rl;
+        }
+        .scroll-line {
+            width: 1px; height: 60px;
+            background: var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 20px;
+            background: var(--ink);
+            animation: drop 2s ease-in-out infinite;
+        }
+        @keyframes drop {
+            0% { top: -20px; }
+            100% { top: 100%; }
+        }
+
+        .section {
+            padding: 120px 40px;
+            position: relative;
+            border-top: 1px solid var(--border);
+        }
+        .section-header {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: start;
+        }
+        .section-number {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            padding-top: 8px;
+        }
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px; height: 3px;
+            background: var(--accent);
+            margin-top: 20px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s;
+        }
+        .section-header.visible .section-title::after {
+            transform: scaleX(1);
+        }
+
+        .catalog-cta {
+            text-align: center;
+            padding: 60px 0 20px;
+        }
+        .catalog-cta p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--ink-light);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .catalog-cta p strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .catalog-cta .btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 22px 50px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        .catalog-cta .btn-large:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .benefit-card {
+            display: flex;
+            gap: 30px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .benefit-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            opacity: 0.3;
+        }
+        .benefit-content h3 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+        .benefit-content p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--ink-light);
+        }
+
+        .experts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .expert-card {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid var(--border);
+            background: var(--paper);
+            transition: all 0.3s;
+        }
+        .expert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        .expert-icon {
+            font-size: 48px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .expert-name {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .expert-role {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        .expert-desc {
+            font-size: 13px;
+            color: var(--ink-light);
+            line-height: 1.6;
+        }
+
+        .order-section {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 120px 40px;
+        }
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .order-badge {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 10px 20px;
+            margin-bottom: 40px;
+        }
+        .order-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 300;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        .order-subtitle {
+            font-size: 15px;
+            color: var(--ink-lighter);
+            max-width: 500px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .pickup-notice {
+            background: #1a1a1a;
+            color: var(--paper);
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #333;
+        }
+        .pickup-notice i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+        .form-section-title {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 10px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: var(--paper);
+            padding: 16px;
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .category-select {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .category-option {
+            border: 1px solid #333;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #1a1a1a;
+        }
+        .category-option:hover {
+            border-color: var(--accent);
+        }
+        .category-option.selected {
+            border-color: var(--accent);
+            background: rgba(214,48,49,0.1);
+        }
+        .category-option i {
+            font-size: 20px;
+            color: var(--accent);
+        }
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 20px 50px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+        .submit-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+        }
+        .success-message i {
+            font-size: 80px;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        .success-message h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--paper);
+        }
+
+        .contacts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: auto;
+        }
+        .contacts-info {
+            padding: 120px 60px;
+            border-right: 1px solid var(--border);
+        }
+        .contacts-info .section-header {
+            margin-bottom: 60px;
+        }
+        .contact-item {
+            margin-bottom: 50px;
+            padding-left: 60px;
+            position: relative;
+        }
+        .contact-icon {
+            position: absolute;
+            left: 0; top: 0;
+            width: 40px; height: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--accent);
+        }
+        .contact-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 10px;
+        }
+        .contact-value {
+            font-size: 20px;
+            color: var(--ink);
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+        .contact-value:hover {
+            color: var(--accent);
+        }
+        .contacts-map {
+            position: relative;
+            min-height: 500px;
+        }
+        .contacts-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0; left: 0;
+            filter: grayscale(100%);
+        }
+
+        footer {
+            background: var(--paper);
+            padding: 80px 40px 40px;
+            border-top: 1px solid var(--border);
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-brand h3 {
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--ink-light);
+            max-width: 300px;
+        }
+        .footer-title {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink-lighter);
+            margin-bottom: 25px;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--paper);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--ink-lighter);
+        }
+        .age-warning {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; gap: 60px; }
+            .hero-visual { order: -1; height: 300px; }
+            nav { display: none; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .contacts-section { grid-template-columns: 1fr; }
+            .contacts-info { border-right: none; border-bottom: 1px solid var(--border); padding: 60px 30px; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-brand p { max-width: 100%; }
+            .footer-social { justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .category-select { grid-template-columns: 1fr; }
+            .experts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero-buttons { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .age-gate-buttons { flex-direction: column; width: 100%; }
+            .age-btn-yes, .age-btn-no { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="age-gate" id="ageGate">
+        <div class="age-gate-logo">ТАБАКМАН</div>
+        <div class="age-gate-sub">Табачный бутик</div>
+        <div class="age-gate-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="age-gate-text">
+            Данный сайт содержит информацию о табачной продукции.<br>
+            Для доступа необходимо подтвердить, что вам исполнилось <strong>18 лет</strong>.
+        </div>
+        <div class="age-gate-buttons">
+            <button class="age-btn-yes" onclick="confirmAge()">Мне есть 18+</button>
+            <a href="https://www.google.com" class="age-btn-no">Мне нет 18</a>
+        </div>
+        <div class="age-gate-warning">
+            <i class="fas fa-ban"></i> Курение вредит вашему здоровью
+        </div>
+    </div>
+
+    <div class="preloader">
+        <div class="preloader-text">
+            <span>Т</span><span>А</span><span>Б</span><span>А</span><span>К</span><span>М</span><span>А</span><span>Н</span>
+        </div>
+        <div class="preloader-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>ТАБАКМАН</h1>
+                <span>Табачный бутик</span>
+            </div>
+            <nav>
+                <a onclick="scrollToSection('benefits')">О нас</a>
+                <a href="catalog.html">Каталог</a>
+                <a onclick="scrollToSection('order')">Заказ</a>
+                <a onclick="scrollToSection('contacts')">Контакты</a>
+            </nav>
+            <a href="tel:+79038802563" class="phone-link" id="phoneLink">8 903 880 25 63</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-tag">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="heroAddress">Москва, Новоясеневский проспект 1к1</span>
+                </div>
+                <h1 class="hero-title">
+                    <div class="line"><span id="heroLine1">Табачный бутик</span></div>
+                    <div class="line"><span class="accent" id="heroLine2">с 2021 года</span></div>
+                </h1>
+                <p class="hero-desc" id="heroDesc">
+                    Для нас дегустация табака — это философия вкуса и стиля. Элитные сигары, кальяны и аксессуары в Москве.
+                </p>
+                <div class="hero-buttons">
+                    <a href="catalog.html" class="btn-primary">Перейти в каталог <i class="fas fa-arrow-right"></i></a>
+                    <a onclick="scrollToSection('order')" class="btn-secondary">Заказать <i class="fas fa-shopping-cart"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <i class="fas fa-cigar hero-icon"></i>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Листайте</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section class="section" id="benefits">
+        <div class="section-header">
+            <div class="section-number">01</div>
+            <h2 class="section-title">Почему выбирают нас</h2>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-number">01</div>
+                <div class="benefit-content">
+                    <h3>Оригинальная продукция</h3>
+                    <p>Только прямые поставки и сертификаты качества. Каждый товар проходит проверку подлинности.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-number">02</div>
+                <div class="benefit-content">
+                    <h3>Экспертный подбор</h3>
+                    <p>Наши сомелье помогут найти идеальный вкус и аромат именно для вас.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-number">03</div>
+                <div class="benefit-content">
+                    <h3>Гарантия качества</h3>
+                    <p>Правильное хранение в профессиональных хьюмидорах с контролем влажности.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-number">04</div>
+                <div class="benefit-content">
+                    <h3>Широкий ассортимент</h3>
+                    <p>Более 90% всех табачных продуктов рынка в одном месте. Не нашли — привезём под заказ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experts">
+        <div class="section-header">
+            <div class="section-number">02</div>
+            <h2 class="section-title">Наши эксперты</h2>
+        </div>
+        <div class="experts-grid" id="expertsGrid">
+            <div style="padding:40px;text-align:center;">Загрузка экспертов...</div>
+        </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <div class="order-container" id="orderForm">
+            <div class="order-badge" id="orderBadge">Самовывоз круглосуточно</div>
+            <h2 class="order-title">Оформить заказ</h2>
+            <p class="order-subtitle" id="orderSubtitle">Заполните форму, и мы подготовим ваш заказ к самовывозу</p>
+            
+            <div class="pickup-notice">
+                <i class="fas fa-store"></i>
+                <div>
+                    <strong>Самовывоз из бутика</strong>
+                    <span id="pickupAddress">Новоясеневский проспект 1к1, Москва — круглосуточно</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-user"></i> Ваши данные</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Имя *</label>
+                        <input type="text" id="userName" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" id="userPhone" placeholder="8 903 880 25 63" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Telegram (опционально)</label>
+                    <input type="text" id="userTelegram" placeholder="@username">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-shopping-bag"></i> Что хотите заказать</div>
+                <div class="form-group">
+                    <label>Категория товара</label>
+                    <div class="category-select" id="categorySelect">
+                        <div class="category-option" style="justify-content:center;">
+                            <i class="fas fa-spinner fa-pulse"></i>
+                            <span>Загрузка категорий...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Опишите, что именно вам нужно *

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказать — ТАБАКМАН</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --paper: #fafafa;
+            --ink: #1a1a1a;
+            --ink-light: #666;
+            --ink-lighter: #999;
+            --accent: #d63031;
+            --border: #e0e0e0;
+            --grid: #f0f0f0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 18px;
+            letter-spacing: 4px;
+        }
+        .logo a {
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--ink);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: var(--accent);
+        }
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        .order-title {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        .order-subtitle {
+            color: var(--ink-light);
+            margin-bottom: 50px;
+            font-size: 15px;
+        }
+        .pickup-notice {
+            background: var(--ink);
+            color: white;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .pickup-notice i {
+            font-size: 24px;
+            color: var(--accent);
+        }
+        .pickup-notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .pickup-notice span {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        .form-section-title {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 10px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 16px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .category-select {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .category-option {
+            border: 1px solid var(--border);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .category-option:hover {
+            border-color: var(--ink);
+        }
+        .category-option.selected {
+            border-color: var(--accent);
+            background: rgba(214,48,49,0.05);
+        }
+        .category-option i {
+            font-size: 20px;
+            color: var(--accent);
+        }
+        .category-option span {
+            font-size: 13px;
+        }
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--ink);
+            color: white;
+            padding: 20px 50px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+        .submit-btn:hover {
+            background: var(--accent);
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .success-message i {
+            font-size: 80px;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        .success-message h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        .success-message p {
+            color: var(--ink-light);
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        .success-message .contact-info {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .success-message .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            .order-container { padding: 40px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .category-select { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/">
+            <h1>ТАБАКМАН</h1>
+            <span style="font-size:10px;letter-spacing:2px;color:var(--ink-light);">Табачный бутик</span>
+        </a>
+    </div>
+    <a href="/" class="back-btn">
+        <i class="fas fa-arrow-left"></i> НА ГЛАВНУЮ
+    </a>
+</header>
+
+<div class="order-container" id="orderForm">
+    <h1 class="order-title">Оформление заказа</h1>
+    <p class="order-subtitle">Заполните форму, и мы подготовим ваш заказ к самовывозу</p>
+    
+    <div class="pickup-notice">
+        <i class="fas fa-store"></i>
+        <div>
+            <strong>Самовывоз из бутика</strong>
+            <span>Новоясеневский проспект 1к1, Москва — круглосуточно</span>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title"><i class="fas fa-user"></i> Ваши данные</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Имя *</label>
+                <input type="text" id="userName" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label>Телефон *</label>
+                <input type="tel" id="userPhone" placeholder="8 903 880 25 63" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Telegram (опционально)</label>
+            <input type="text" id="userTelegram" placeholder="@username">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title"><i class="fas fa-shopping-bag"></i> Что хотите заказать</div>
+        <div class="form-group">
+            <label>Категория товара</label>
+            <div class="category-select" id="categorySelect">
+                <div class="category-option" style="justify-content:center;">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <span>Загрузка категорий...</span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Опишите, что именно вам нужно *</label>
+            <textarea id="orderDetails" placeholder="Например: IQOS ILUMA, цвет на выбор, 2 пачки стиков Heets Amber..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Количество / Особые пожелания</label>
+            <input type="text" id="orderQuantity" placeholder="Количество, вкус, цвет, модель">
+        </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitOrder()">
+        <i class="fas fa-paper-plane"></i> ОТПРАВИТЬ ЗАКАЗ В TELEGRAM
+    </button>
+</div>
+
+<div class="success-message" id="successMessage">
+    <i class="fas fa-check-circle"></i>
+    <h2>Заказ отправлен!</h2>
+    <p>Мы получили вашу заявку и свяжемся с вами для подтверждения. Заказ будет готов к самовывозу по адресу Новоясеневский проспект 1к1.</p>
+    <div class="contact-info">
+        <a href="tel:89038802563">8 903 880 25 63</a><br>
+        <a href="https://t.me/kaifueet" target="_blank">@kaifueet</a>
+    </div>
+    <a href="/" class="back-btn" style="margin-top:30px;display:inline-flex;">
+        <i class="fas fa-arrow-left"></i> ВЕРНУТЬСЯ НА ГЛАВНУЮ
+    </a>
+</div>
+
+<script>
+const API = './api/';
+let selectedCategories = [];
+
+async function loadCategories() {
+    try {
+        const res = await fetch(API + 'categories.php');
+        const categories = await res.json();
+        if (Array.isArray(categories)) {
+            const container = document.getElementById('categorySelect');
+            container.innerHTML = categories.filter(c => c.active == 1).map(cat => `
+                <div class="category-option" onclick="toggleCategory(this, '${cat.name.replace(/'/g, "\\'")}')">
+                    <i class="fas ${cat.icon || 'fa-smoking'}"></i>
+                    <span>${cat.name}</span>
+                </div>
+            `).join('');
+        }
+    } catch (e) { 
+        console.error('Ошибка загрузки категорий:', e);
+        document.getElementById('categorySelect').innerHTML = '<div class="category-option" style="justify-content:center;grid-column:1/-1;">Ошибка загрузки категорий</div>';
+    }
+}
+
+function toggleCategory(el, name) {
+    el.classList.toggle('selected');
+    if (selectedCategories.includes(name)) {
+        selectedCategories = selectedCategories.filter(c => c !== name);
+    } else {
+        selectedCategories.push(name);
+    }
+}
+
+function submitOrder() {
+    const name = document.getElementById('userName').value.trim();
+    const phone = document.getElementById('userPhone').value.trim();
+    const telegram = document.getElementById('userTelegram').value.trim();
+    const details = document.getElementById('orderDetails').value.trim();
+    const quantity = document.getElementById('orderQuantity').value.trim();
+    
+    if (!name || !phone || !details) {
+        alert('Пожалуйста, заполните обязательные поля: Имя, Телефон и Описание заказа');
+        return;
+    }
+    
+    let message = `🔥 Новый заказ ТАБАКМАН\n\n`;
+    message += `👤 Имя: ${name}\n`;
+    message += `📞 Телефон: ${phone}\n`;
+    if (telegram) message += `✈️ Telegram: ${telegram}\n`;
+    message += `\n📦 Категории: ${selectedCategories.length > 0 ? selectedCategories.join(', ') : 'Не указаны'}\n`;
+    message += `📝 Заказ: ${details}\n`;
+    if (quantity) message += `📊 Количество: ${quantity}\n`;
+    message += `\n🏪 Самовывоз: Новоясеневский проспект 1к1, Москва`;
+    
+    fetch(API + 'settings.php')
+        .then(res => res.json())
+        .then(settings => {
+            const tgUsername = settings.telegram || 'kaifueet';
+            const tgUrl = `https://t.me/${tgUsername}?text=${encodeURIComponent(message)}`;
+            window.open(tgUrl, '_blank');
+            
+            document.getElementById('orderForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        })
+        .catch(() => {
+            const tgUrl = `https://t.me/kaifueet?text=${encodeURIComponent(message)}`;
+            window.open(tgUrl, '_blank');
+            document.getElementById('orderForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        });
+}
+
+loadCategories();
+</script>
+</body>
+</html>
